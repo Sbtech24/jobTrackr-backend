@@ -2,18 +2,18 @@ import express from "express";
 import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
-import { initDb } from "./models/initDb";
-import jobRoutes from "./routes/jobs.routes";
-import authRoutes from "./routes/auth.routes";
-import { initUserTable } from "./models/initUserTableDb";
+
+// import jobRoutes from "./routes/jobs.routes";
+// import authRoutes from "./routes/auth.routes";
 import cookieParser from "cookie-parser";
 import { AuthMiddleWare } from "./middlewares/AuthMiddleware";
-import userRoutes from "./routes/users.routes";
-import OverviewRoutes from "./routes/overview.routes"
+// import userRoutes from "./routes/users.routes";
+// import OverviewRoutes from "./routes/overview.routes"
 import { limiter } from "./middlewares/RateLimiterMiddleware";
 import swaggerUi from "swagger-ui-express"
 import swaggerSpec from "./swagger";
-import { Overview } from "./controllers/overview.controller";
+// import { Overview } from "./controllers/overview.controller";
+import { conn } from "./config/db";
 
 
 
@@ -60,14 +60,15 @@ app.get("/", (_req, res) => {
 });
 
 // Routes
-app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/jobs", AuthMiddleWare, jobRoutes);
-app.use("/api/v1/user", AuthMiddleWare, userRoutes);
-app.use("/api/v1/overview", AuthMiddleWare, Overview);
+// app.use("/api/v1/auth", authRoutes);
+// app.use("/api/v1/jobs", AuthMiddleWare, jobRoutes);
+// app.use("/api/v1/user", AuthMiddleWare, userRoutes);
+// app.use("/api/v1/overview", AuthMiddleWare, Overview);
 
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.listen(Port, async () => {
+  conn()
   console.log(`Server is Running on port ${Port}`);
 });
